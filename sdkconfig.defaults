@@ -1,0 +1,37 @@
+# ── Flash ────────────────────────────────────────────────────────
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
+
+# Custom partition table — gives the app 3 MB (HAP + TLS needs ~1.1 MB)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# ── Bluetooth off ─────────────────────────────────────────────────
+# Saves ~100 KB flash; HomeKit uses WiFi only
+CONFIG_BT_ENABLED=n
+
+# ── LWIP — required tuning for HAP ───────────────────────────────
+CONFIG_LWIP_MAX_SOCKETS=16
+CONFIG_LWIP_SO_REUSE=y
+CONFIG_LWIP_MAX_ACTIVE_TCP=12
+CONFIG_LWIP_MAX_LISTENING_TCP=12
+CONFIG_LWIP_UDP_RECVMBOX_SIZE=10
+CONFIG_LWIP_AUTOIP=y
+
+# ── mbedTLS — HAP encryption layer ───────────────────────────────
+CONFIG_MBEDTLS_HARDWARE_MPI=y
+
+# ── Root CA bundle (for HTTPS to weather API etc.) ───────────────
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+
+# ── Watchdog ─────────────────────────────────────────────────────
+# Disabled to prevent resets during HAP init / pairing
+CONFIG_ESP_TASK_WDT_EN=n
+
+# ── Stack & logging ───────────────────────────────────────────────
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_DEFAULT_LEVEL=3
+
+# ── Size optimisation ─────────────────────────────────────────────
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y

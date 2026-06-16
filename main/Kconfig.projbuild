@@ -1,0 +1,13 @@
+menu "WiFi Configuration"
+
+    config WIFI_SSID
+        string "WiFi SSID"
+        default "CHANGE_ME"
+        help
+            2.4 GHz network name. ESP32 does not support 5 GHz.
+
+    config WIFI_PASSWORD
+        string "WiFi Password"
+        default "CHANGE_ME"
+
+endmenu
